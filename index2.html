@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FABY-TECH | Soporte & Reparación</title>
+    <style>
+        /* --- VARIABLES DE COLOR Y CONFIGURACIÓN --- */
+        :root {
+            --bg-principal: #0f172a; /* Azul oscuro/negro moderno */
+            --bg-secundario: #1e293b;
+            --color-neon: #00f2fe; /* Cian tecnológico */
+            --color-acento: #4facfe; /* Azul brillante */
+            --texto-blanco: #f8fafc;
+            --texto-mutado: #94a3b8;
+            --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente);
+            background-color: var(--bg-principal);
+            color: var(--texto-blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR (BARRA DE NAVEGACIÓN) --- */
+        header {
+            background-color: rgba(30, 41, 59, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--color-neon);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--color-neon);
+            background-color: #fff;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--color-neon);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--texto-blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-neon);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--texto-blanco);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* --- HERO SECTION (BIENVENIDA) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 2rem 60px 2rem;
+            background: linear-gradient(135deg, var(--bg-principal) 0%, #1e1b4b 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--color-neon);
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.15;
+            top: 20%;
+            left: 10%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, var(--color-neon), var(--color-acento));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--texto-mutado);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--color-acento), var(--color-neon));
+            color: var(--bg-principal);
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.3);
+        }
+
+        /* --- SECCIÓN SERVICIOS (SÓLO VISTA) --- */
+        .servicios {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .seccion-titulo {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .seccion-titulo::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--color-neon);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background-color: var(--bg-secundario);
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            user-select: none; /* Evita que se seleccione el texto por error */
+        }
+
+        .card-icono {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-neon);
+        }
+
+        .card p {
+            color: var(--texto-mutado);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag-garantia {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--color-neon);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            margin-top: auto;
+            align-self: center;
+        }
+
+        /* --- SECCIÓN MUY PRONTO --- */
+        .muy-pronto-container {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px dashed rgba(0, 242, 254, 0.3);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge-pronto {
+            display: inline-block;
+            background: linear-gradient(to right, #ff007f, #7928ca);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 10px rgba(255, 0, 127, 0.2);
+        }
+
+        .muy-pronto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .pronto-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--texto-blanco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            user-select: none;
+        }
+
+        /* --- CONTACTO --- */
+        .contacto {
+            background-color: var(--bg-secundario);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .contacto-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contacto p {
+            color: var(--texto-mutado);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-principal);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--texto-mutado);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE DESIGN (DISEÑO MÓVIL) --- */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--bg-secundario);
+                width: 100%;
+                text-align: center;
+                gap: 1.5rem;
+                padding: 2rem 0;
+                transition: 0.3s;
+                border-bottom: 2px solid var(--color-neon);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container">
+            <div class="logo-container">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAFA3PEY8MlBGREZaVVBfeILGx4ae39b2t7fD////////////////////////////////////////////////////////2wBDAVVfWsbG+ILGxsb//////////////////////////////////////////////////////////////////////////wAARCAEAAfQDASIAAhEBAxEB/8QAGwABAQADAQEBAAAAAAAAAAAAAAECBAUDBgf/xAA5EAACAgECBAQEBAUDAwUAAAAAAQIRAwQSITEFBRNBIlFhcTKBkaEVscHh8AZC0SNS8WJygqKywv/EABkBAQEBAQEBAAAAAAAAAAAAAAACAQMEBf/EAB8RAQEBAQEAAwEBAQEAAAAAAAABAhEDEhMhBDFRIv/aAAwDAQACEQMRAD8A9UACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB87z7m0tL/AIGmdZWrnL7Py+5u5suLTYJZptRhFWz8b1vVcvUdRyZpOfpD+mP2Ofp0Sclqes69LVTf/UydXvGPy/U+u5Zypf0OWeSUU9zWy37NfU+e5N0r+Zp7b3u8T/S0fqfexjHHBRilGMVRPHM9XatN3v8AGM88bHGEUoxSpIzADscAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHzHOueS0UvA08U8rXFvpH7m7zbWY+m6CeVpSm+EF7s/Gtb1fLqc8ss2pZZurXovKjn6b6w9NfUda1vU9byZpufoof0x+xq/W8XgXwX9fkbvLOlVv9bW/wAEP6Zfofp+l6bCOWGrct0F/wDR78L8V376uHn9w+f5Nyn/AAsPHzp7nH8v09T6UAdvMYwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABx+qcxh03S7ktyyZFwUff3N3XaxdP0uTM6bXBL3fyPxzW9Xy9R1fGUpZZPgvL7fRHn0239YenT6Z1PXNYy58kt+KH9EP7HHyx2Wv8AV37eZ7dK6YseXbfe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" alt="Logo FABY-TECH" class="logo-img">
+                <div class="logo">FABY-<span>TECH</span></div>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Soporte Técnico Especializado y <span>Optimización</span></h1>
+            <p>En FABY-TECH nos encargamos de la reparación, mantenimiento y repotenciación de tu hardware. Devolvemos la velocidad y la vida a tus dispositivos con la máxima precisión técnica.</p>
+            <a href="#contacto" class="btn">Cotizar Reparación</a>
+        </div>
+    </section>
+
+    <section class="servicios" id="servicios">
+        <h2 class="seccion-titulo">Nuestros Servicios</h2>
+        
+        <div class="grid-servicios">
+            
+            <div class="card">
+                <div>
+                    <div class="card-icono">🛠️</div>
+                    <h3>Soporte & Reparación</h3>
+                    <p>Diagnóstico preciso y reparación física a nivel de hardware para smartphones, laptops y computadoras. Solucionamos fallas críticas eficazmente.</p>
+                </div>
+                <span class="tag-garantia">🛡️ Trabajo con Garantía Real</span>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-icono">⚙️</div>
+                    <h3>Optimización & Mantenimiento</h3>
+                    <p>Mantenimiento preventivo completo, limpieza de componentes, cambio de pasta térmica y actualización de hardware para que tus equipos vuelen.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-icono">📱</div>
+                    <h3>Remplazo de Componentes</h3>
+                    <p>Soluciones estéticas y funcionales inmediatas: realizamos cambio de pantalla, reemplazo de baterías desgastadas y renovación de tapas traseras dañadas.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="muy-pronto-container">
+            <span class="badge-pronto">Muy Pronto</span>
+            <h3>Ampliamos nuestro Laboratorio Técnico</h3>
+            <p style="color: var(--texto-mutado); margin-top: 5px;">Próximamente incorporaremos herramientas de alta precisión para ofrecerte soluciones avanzadas:</p>
+            
+            <div class="muy-pronto-grid">
+                <div class="pronto-item">💎 Cambio de Glass</div>
+                <div class="pronto-item">⚡ Reparación de Flex</div>
+                <div class="pronto-item">🔌 Centro de Carga</div>
+                <div class="pronto-item">🔬 Microsoldadura de Placas</div>
+                <div class="pronto-item">💧 Equipos Mojados</div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="contacto" id="contacto">
+        <div class="contacto-container">
+            <h2 class="seccion-titulo">¿Tu equipo falla o buscas tecnología?</h2>
+            <p>Hablemos sobre el problema de tu dispositivo. Te daremos un presupuesto rápido, una solución garantizada o el equipo que estás buscando.</p>
+            
+            <a href="https://wa.me/51937713422?text=Hola%20FABY-TECH,%20necesito%20ayuda%20con%20un%20equipo" target="_blank" class="btn">
+                💬 Escríbenos por WhatsApp
+            </a>
+            
+            <br><br>
+            <a href="mailto:fabytech.soporte@gmail.com" style="color: #00f2fe; text-decoration: none; font-weight: 500; font-size: 1.1rem; display: inline-block; margin-bottom: 2.5rem;">
+               📧 fabytech.soporte@gmail.com
+            </a>
+
+            <p style="color: var(--texto-blanco); font-size: 1.1rem; margin-bottom: 1rem; font-weight: bold;">Sigue nuestras redes oficiales:</p>
+            <div style="display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap;">
+                
+                <a href="https://www.tiktok.com/@fabytech06?_r=1&_t=ZS-970LyAKFH7M" target="_blank" style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-decoration: none; padding: 0.8rem 1.2rem; border: 2px solid #ff007f; border-radius: 8px; font-weight: bold; font-size: 0.9rem; background: rgba(255, 0, 127, 0.05); transition: 0.3s; min-width: 160px;" title="Ver reviews y equipos recientes">
+                    <span style="font-size: 1.5rem; margin-bottom: 4px;">🎵</span>
+                    <span>TikTok</span>
+                    <small style="font-size: 0.75rem; color: var(--texto-mutado); font-weight: normal; margin-top: 2px;">Reviews y Equipos</small>
+                </a>
+
+                <a href="https://www.facebook.com/profile.php?id=61590881181594&sk=directory_contact_info" target="_blank" style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-decoration: none; padding: 0.8rem 1.2rem; border: 2px solid #1877f2; border-radius: 8px; font-weight: bold; font-size: 0.9rem; background: rgba(24, 119, 242, 0.05); transition: 0.3s; min-width: 160px;" title="Catálogo de compra y venta">
+                    <span style="font-size: 1.5rem; margin-bottom: 4px;">📘</span>
+                    <span>Facebook</span>
+                    <small style="font-size: 0.75rem; color: var(--texto-mutado); font-weight: normal; margin-top: 2px;">Compra y Venta</small>
+                </a>
+
+                <a href="https://www.youtube.com/@FABY-TECH" target="_blank" style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-decoration: none; padding: 0.8rem 1.2rem; border: 2px solid #ff0000; border-radius: 8px; font-weight: bold; font-size: 0.9rem; background: rgba(255, 0, 0, 0.05); transition: 0.3s; min-width: 160px;" title="Visita nuestro canal principal">
+                    <span style="font-size: 1.5rem; margin-bottom: 4px;">🎥</span>
+                    <span>YouTube</span>
+                    <small style="font-size: 0.75rem; color: var(--texto-mutado); font-weight: normal; margin-top: 2px;">Canal Oficial</small>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FABY-TECH. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            const spans = menuToggle.querySelectorAll('span');
+            spans.forEach(span => span.classList.toggle('toggle'));
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
